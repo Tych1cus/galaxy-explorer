@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galaxy Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="resources"></div>
+    <div id="location"><div id="loc-main"></div><div id="loc-sub"></div></div>
+    <div id="markers"></div>
+    <div id="reticle"></div>
+    <div id="stick"></div>
+    <div id="flight">
+      <div id="speed"><span id="speed-num">0</span> <small>km/s</small></div>
+      <div id="mode">CRUISE</div>
+      <div class="bar"><label>Throttle</label><div class="track"><div id="throttle-fill"></div></div></div>
+      <div class="bar"><label>Fuel</label><div class="track"><div id="fuel-fill"></div></div><span id="fuel-num"></span></div>
+    </div>
+    <div id="toasts"></div>
+    <div id="keys">U Upgrades · L Logbook · H Help · M Sound</div>
+  </div>
+
+  <div id="title" class="screen">
+    <div class="title-box">
+      <h1>Galaxy Explorer</h1>
+      <p class="tag">A calm journey through the Lumen system</p>
+      <button id="btn-start" class="big">Start exploring</button>
+      <button id="btn-new" class="small hidden">Start a new journey</button>
+      <p class="hint">Steer with the mouse. W and S set your speed. Best with a mouse and keyboard.</p>
+      <p id="webgl-error" class="error hidden">Your browser could not start 3D graphics (WebGL). Try another browser, or turn on hardware acceleration.</p>
+    </div>
+  </div>
+
+  <div id="panel" class="screen hidden">
+    <div class="panel-box">
+      <div class="tabs">
+        <button data-tab="upgrades">Upgrades</button>
+        <button data-tab="logbook">Logbook</button>
+        <button data-tab="help">Help</button>
+        <button id="panel-close" class="close" title="Back to flying (Esc)">✕</button>
+      </div>
+      <div id="panel-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
